@@ -2,9 +2,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { posts as demoPosts } from "../../data/posts";
-import { categories as demoCategories } from "../../data/categories";
-
 import { MostRead } from "../../components/MostRead";
 import { CategoryRemaining } from "../../components/CategoryRemaining";
 
@@ -34,12 +31,12 @@ async function getWpCategoryBySlug(slug: string): Promise<WPCategory | null> {
 
     const res = await fetch(
       `${WP_BASE}/wp-json/wp/v2/categories?slug=${encodeURIComponent(
-        slug
+        slug,
       )}&per_page=1`,
       {
         next: { revalidate: 300 }, // categorie se schimbă rar
         headers: wpHeaders(),
-      }
+      },
     );
 
     if (!res.ok) return null;
@@ -68,26 +65,34 @@ export default async function CategoryPage({ params }: PageProps) {
   // getWpPosts deja are headers + isJson checks în lib/wp.ts (din ce mi-ai trimis)
   const wpPosts = await getWpPosts({ perPage: 50, categorySlug: slug });
 
-  // 3) Fallback demo
-  const demoCat = demoCategories.find((c) => c.slug === slug) ?? null;
+  // // 3) Fallback demo
+  // const demoCat = demoCategories.find((c) => c.slug === slug) ?? null;
 
-  // IMPORTANT:
-  // Dacă WP nu răspunde, dar ai categoria în demo -> mergi mai departe cu demo.
-  // Dacă nu există nici în WP, nici în demo -> 404 real.
-  const cat = wpCat
-    ? { slug: wpCat.slug, name: wpCat.name }
-    : demoCat
-    ? { slug: demoCat.slug, name: demoCat.name }
-    : null;
+  // // IMPORTANT:
+  // // Dacă WP nu răspunde, dar ai categoria în demo -> mergi mai departe cu demo.
+  // // Dacă nu există nici în WP, nici în demo -> 404 real.
+  // const cat = wpCat
+  //   ? { slug: wpCat.slug, name: wpCat.name }
+  //   : demoCat
+  //   ? { slug: demoCat.slug, name: demoCat.name }
+  //   : null;
+
+  // if (!cat) return notFound();
+
+  // const catPosts =
+  //   wpPosts.length > 0
+  //     ? wpPosts
+  //     : demoPosts
+  //         .filter((p) => p.category?.slug === slug)
+  //         .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+
+  const cat = wpCat;
 
   if (!cat) return notFound();
 
-  const catPosts =
-    wpPosts.length > 0
-      ? wpPosts
-      : demoPosts
-          .filter((p) => p.category?.slug === slug)
-          .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+  const catPosts = [...wpPosts].sort(
+    (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
+  );
 
   // Dacă nu există niciun post în categorie (nici WP, nici demo),
   // nu dăm neapărat 404 (poate categoria există dar e goală).
@@ -95,9 +100,7 @@ export default async function CategoryPage({ params }: PageProps) {
   const catFeatured = catPosts[0] ?? null;
   const remaining = catPosts.slice(4);
 
-  const mostRead = [...demoPosts].sort(
-    (a, b) => (b.views ?? 0) - (a.views ?? 0)
-  );
+  const mostRead = await getWpPosts({ perPage: 10 });
 
   return (
     <main>

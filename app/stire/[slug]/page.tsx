@@ -222,6 +222,9 @@ export default async function StirePage({ params }: PageProps) {
       : [];
 
   const popular = wpSameCat.filter((p) => p.slug !== post.slug);
+  const contentHtml = isWP
+    ? removeFirstDuplicateFeaturedImage(post.content ?? "", post.image)
+    : (post.content ?? "");
 
   return (
     <main className="bg-white text-gray-900 dark:bg-[#0b131a] dark:text-white">
