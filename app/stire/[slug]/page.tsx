@@ -228,14 +228,14 @@ export default async function StirePage({ params }: PageProps) {
       ? popularPool
           .filter(
             (p) =>
-              p.category.slug === post.category.slug && p.slug !== post.slug
+              p.category.slug === post.category.slug && p.slug !== post.slug,
           )
           .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
       : popularPool.filter((p) => p.slug !== post.slug);
 
   const contentHtml = isWP
     ? removeFirstDuplicateFeaturedImage(post.content ?? "", post.image)
-    : post.content ?? "";
+    : (post.content ?? "");
 
   return (
     <main className="bg-white text-gray-900 dark:bg-[#0b131a] dark:text-white">
@@ -255,7 +255,7 @@ export default async function StirePage({ params }: PageProps) {
               {post.title}
             </h1>
 
-            {post.image ? (
+            {/* {post.image ? (
               <img
                 src={post.image}
                 alt=""
@@ -264,7 +264,7 @@ export default async function StirePage({ params }: PageProps) {
                 loading="lazy"
                 decoding="async"
               />
-            ) : null}
+            ) : null} */}
 
             <div
               className="
