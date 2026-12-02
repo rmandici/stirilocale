@@ -10,6 +10,7 @@ export function PopularInCategory({
   limit?: number;
 }) {
   const items = posts.slice(0, limit);
+  if (items.length === 0) return null;
 
   return (
     <aside className="w-full">

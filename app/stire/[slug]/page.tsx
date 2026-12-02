@@ -221,21 +221,7 @@ export default async function StirePage({ params }: PageProps) {
       ? await getWpPosts({ perPage: 12, categorySlug: post.category.slug })
       : [];
 
-  const popularPool = wpSameCat.length ? wpSameCat : demoPosts;
-
-  const popular =
-    popularPool === demoPosts
-      ? popularPool
-          .filter(
-            (p) =>
-              p.category.slug === post.category.slug && p.slug !== post.slug,
-          )
-          .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
-      : popularPool.filter((p) => p.slug !== post.slug);
-
-  const contentHtml = isWP
-    ? removeFirstDuplicateFeaturedImage(post.content ?? "", post.image)
-    : (post.content ?? "");
+  const popular = wpSameCat.filter((p) => p.slug !== post.slug);
 
   return (
     <main className="bg-white text-gray-900 dark:bg-[#0b131a] dark:text-white">

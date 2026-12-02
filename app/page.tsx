@@ -4,7 +4,6 @@ import type { Post } from "./lib/wp";
 import { getWpPosts } from "./lib/wp";
 import { FeaturedHero } from "./components/FeaturedHero";
 import { AllPostsSection } from "./components/AllPostsSection";
-import { posts as demoPosts } from "./data/posts";
 import { CurrencyBox } from "./components/CurrencyBox";
 import { MostRead } from "./components/MostRead";
 import { ShareBar } from "./components/ShareBar";
@@ -84,7 +83,7 @@ function CategoryBadge({
       className={cn(
         "inline-flex items-center px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide rounded-md shadow-sm",
         badgeClass,
-        className
+        className,
       )}
     >
       {name}
@@ -140,7 +139,7 @@ function MiniStory({
           <div
             className={cn(
               "text-[11px] font-bold uppercase tracking-wide",
-              light ? "text-white/60" : "text-gray-500"
+              light ? "text-white/60" : "text-gray-500",
             )}
           >
             {p.category.name}
@@ -148,7 +147,7 @@ function MiniStory({
           <div
             className={cn(
               "mt-1 line-clamp-2 text-sm font-semibold leading-snug group-hover:underline",
-              light ? "text-white" : "text-gray-900"
+              light ? "text-white" : "text-gray-900",
             )}
           >
             {p.title}
@@ -178,7 +177,7 @@ function BigCard({ p, tall }: { p: Post; tall?: boolean }) {
           <div
             className={cn(
               "w-full bg-black/5 dark:bg-white/10",
-              tall ? "h-[360px]" : "h-56"
+              tall ? "h-[360px]" : "h-56",
             )}
             aria-hidden="true"
           />
@@ -191,7 +190,7 @@ function BigCard({ p, tall }: { p: Post; tall?: boolean }) {
               "absolute left-3 top-3 inline-flex items-center",
               "px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide",
               "rounded-md shadow-sm",
-              badgeClass
+              badgeClass,
             )}
           >
             {p.category.name}
@@ -231,12 +230,10 @@ function BigCard({ p, tall }: { p: Post; tall?: boolean }) {
 }
 
 export default async function Home() {
-  const wpPosts = await getWpPosts({ perPage: 50 });
-  const posts: Post[] =
-    wpPosts.length >= 8 ? wpPosts : (demoPosts as unknown as Post[]);
+  const posts: Post[] = await getWpPosts({ perPage: 50 });
 
   const latest = [...posts].sort(
-    (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt)
+    (a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt),
   );
   if (latest.length === 0) {
     return (
@@ -259,7 +256,7 @@ export default async function Home() {
   function pickFirst<T extends Post>(
     arr: T[],
     count: number,
-    used: Set<string>
+    used: Set<string>,
   ) {
     const out: T[] = [];
     for (const p of arr) {
@@ -274,7 +271,7 @@ export default async function Home() {
 
   // ===== SECȚIUNEA 2: Politică =====
   const politicsPool = rest.filter((p) =>
-    ["politică", "politica"].includes((p.category?.name ?? "").toLowerCase())
+    ["politică", "politica"].includes((p.category?.name ?? "").toLowerCase()),
   );
 
   const politicsPicked = pickFirst(politicsPool, 1 + 4 + 4, usedBelow);
@@ -286,7 +283,7 @@ export default async function Home() {
   const ACTUALITATE_NAME = "Actualitate";
   const actualitatePool = rest.filter(
     (p) =>
-      (p.category?.name ?? "").toLowerCase() === ACTUALITATE_NAME.toLowerCase()
+      (p.category?.name ?? "").toLowerCase() === ACTUALITATE_NAME.toLowerCase(),
   );
 
   const actualitatePicked = pickFirst(actualitatePool, 2 + 5, usedBelow);
@@ -342,7 +339,7 @@ export default async function Home() {
                             "absolute left-3 top-3 inline-flex items-center",
                             "px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide",
                             "rounded-md shadow-sm",
-                            badgeClass
+                            badgeClass,
                           )}
                         >
                           {p.category.name}
@@ -477,7 +474,7 @@ export default async function Home() {
                           "absolute left-3 top-3 inline-flex items-center",
                           "px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide",
                           "rounded-md shadow-sm",
-                          categoryColorClass(politicsFeatured.category.slug)!
+                          categoryColorClass(politicsFeatured.category.slug)!,
                         )}
                       >
                         {politicsFeatured.category.name}
@@ -514,7 +511,7 @@ export default async function Home() {
                                   "absolute left-3 top-3 inline-flex items-center",
                                   "px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide",
                                   "rounded-md shadow-sm",
-                                  badgeClass
+                                  badgeClass,
                                 )}
                               >
                                 {p.category.name}
