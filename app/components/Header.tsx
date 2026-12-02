@@ -9,7 +9,7 @@ import { HamburgerButton } from "./HamburgerButton";
 import { DesktopNavDropdown } from "./DesktopNavDropdown";
 import { getLatestPostsByCategory } from "./getPosts";
 import Image from "next/image";
-import { ThemeToggle } from "./theme-toggle";
+// import { ThemeToggle } from "./theme-toggle";
 import { SearchPanel } from "./SearchPanel";
 
 function IconSearch(props: React.SVGProps<SVGSVGElement>) {
@@ -134,7 +134,7 @@ export function Header({ collapsed, categories }: HeaderProps) {
   const [navCategories, setNavCategories] = useState<NavCategory[]>(
     categories && categories.length
       ? categories
-      : demoCategories.map((c) => ({ slug: c.slug, name: c.name }))
+      : demoCategories.map((c) => ({ slug: c.slug, name: c.name })),
   );
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -155,15 +155,15 @@ export function Header({ collapsed, categories }: HeaderProps) {
 
   const topCatsDesktop = useMemo(
     () => navCategories.slice(0, 5),
-    [navCategories]
+    [navCategories],
   );
   const navCatsDesktop = useMemo(
     () => navCategories.slice(0, 5),
-    [navCategories]
+    [navCategories],
   );
   const navCatsMobile = useMemo(
     () => navCategories.slice(0, 10),
-    [navCategories]
+    [navCategories],
   );
 
   const headerRef = useRef<HTMLElement | null>(null);
@@ -338,7 +338,7 @@ export function Header({ collapsed, categories }: HeaderProps) {
                   <IconSearch className="h-5 w-5" />
                 </button>
 
-                <ThemeToggle />
+                {/* <ThemeToggle /> */}
               </div>
             </div>
           </div>
@@ -434,7 +434,7 @@ export function Header({ collapsed, categories }: HeaderProps) {
                           categorySlug: hoverCat.slug,
                           image: p.image ?? p.cover ?? p.thumbnail,
                           dateLabel: p.dateLabel ?? p.timeAgo ?? "recent",
-                        })
+                        }),
                       )}
                       onClose={scheduleCloseHover}
                     />
@@ -452,7 +452,7 @@ export function Header({ collapsed, categories }: HeaderProps) {
                   <IconSearch className="h-5 w-5" />
                 </button>
 
-                <ThemeToggle />
+                {/* <ThemeToggle /> */}
               </div>
             </div>
           </div>
